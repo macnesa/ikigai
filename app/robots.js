@@ -1,19 +1,23 @@
-import { getSiteUrl, isIndexableProduction } from "./seo-config";
+import { getSiteUrl } from "./seo-config";
+
+const ALLOWED_BOTS = [
+  "Googlebot",
+  "Bingbot",
+  "GPTBot",
+  "ClaudeBot",
+  "PerplexityBot",
+  "Google-Extended",
+];
 
 export default function robots() {
   const siteUrl = getSiteUrl();
-  const indexable = isIndexableProduction(siteUrl);
 
   return {
-    rules: {
-      userAgent: "*",
-      ...(indexable ? { allow: "/" } : { disallow: "/" }),
-    },
-    ...(indexable
-      ? {
-          sitemap: `${siteUrl}/sitemap.xml`,
-          host: siteUrl,
-        }
-      : {}),
+    rules: [
+      { userAgent: "*", allow: "/" },
+      ...ALLOWED_BOTS.map((userAgent) => ({ userAgent, allow: "/" })),
+    ],
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

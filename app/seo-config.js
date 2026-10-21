@@ -1,29 +1,11 @@
+const PRODUCTION_SITE_URL = "https://www.weareikigai.co";
+
 export function getSiteUrl() {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-
-  if (!configuredUrl) {
-    return null;
-  }
-
-  try {
-    const url = new URL(configuredUrl);
-
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
-      return null;
-    }
-
-    url.pathname = "/";
-    url.search = "";
-    url.hash = "";
-
-    return url.toString().replace(/\/$/, "");
-  } catch {
-    return null;
-  }
+  return PRODUCTION_SITE_URL;
 }
 
 export function isIndexableProduction(siteUrl = getSiteUrl()) {
-  if (!siteUrl) {
+  if (siteUrl !== PRODUCTION_SITE_URL) {
     return false;
   }
 
@@ -31,7 +13,7 @@ export function isIndexableProduction(siteUrl = getSiteUrl()) {
     return process.env.VERCEL_ENV === "production";
   }
 
-  return process.env.NODE_ENV === "production";
+  return true;
 }
 
 export function getIndexingMetadata(siteUrl = getSiteUrl()) {
